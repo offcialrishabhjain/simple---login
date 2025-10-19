@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #667eea;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-box {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .login-btn {
+            background: #667eea;
+            color: white;
+        }
+        .register-btn {
+            background: #6c757d;
+            color: white;
+        }
+        .message {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            text-align: center;
+            display: none;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .demo {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h2>Login</h2>
+        <div id="msg" class="message"></div>
+        <input type="email" id="email" placeholder="Email">
+        <input type="password" id="pass" placeholder="Password">
+        <button class="login-btn" onclick="doLogin()">Sign In</button>
+        <button class="register-btn" onclick="doRegister()">Register</button>
+        <div class="demo">
+            Demo: demo@test.com / demo123
+        </div>
+    </div>
+
+    <script>
+        var users = {'demo@test.com': 'demo123'};
+
+        function show(text, type) {
+            var m = document.getElementById('msg');
+            m.innerHTML = text;
+            m.className = 'message ' + type;
+            m.style.display = 'block';
+            setTimeout(function() {
+                m.style.display = 'none';
+            }, 3000);
+        }
+
+        function doLogin() {
+            var e = document.getElementById('email').value;
+            var p = document.getElementById('pass').value;
+            
+            if (!e || !p) {
+                show('Fill all fields', 'error');
+                return;
+            }
+            
+            if (users[e] && users[e] === p) {
+                show('Login Success!', 'success');
+            } else if (users[e]) {
+                show('Wrong password', 'error');
+            } else {
+                show('User not found', 'error');
+            }
+        }
+
+        function doRegister() {
+            var e = document.getElementById('email').value;
+            var p = document.getElementById('pass').value;
+            
+            if (!e || !p) {
+                show('Fill all fields', 'error');
+                return;
+            }
+            
+            if (users[e]) {
+                show('Email already exists', 'error');
+            } else if (p.length < 6) {
+                show('Password too short', 'error');
+            } else {
+                users[e] = p;
+                show('Registration Success!', 'success');
+            }
+        }
+    </script>
+</body>
+</html>
